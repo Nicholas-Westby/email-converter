@@ -1,10 +1,10 @@
 {
   "name": "emltopdf",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "scripts": {
     "cli": "bun run src/cli.ts",
-    "prepare": "./scripts/setup.sh || true",
+    "prepare": "./setup.sh || true",
     "postinstall": "playwright install chromium"
   },
   "dependencies": {
