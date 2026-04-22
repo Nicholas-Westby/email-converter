@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# pre-commit — bump package.json patch version when staged changes touch
+# src/ or package.json. Skips if:
+#   - no staged files match those paths,
+#   - no prior HEAD exists (initial commit),
+#   - the staged package.json already has a version bump vs HEAD.
+# Refuses to run if package.json has unstaged edits to avoid sweeping
+# unrelated work into the commit.
+
+set -euo pipefail
+
+staged="$(git diff --cached --name-only)"
+touches=false
+while IFS= read -r f; do
+  case "$f" in
+    src/*|package.json) touches=true ;;
+  esac
+done <<<"$staged"
+
+if ! $touches; then
+  exit 0
+fi
+
+head_version="$(git show HEAD:package.json 2>/dev/null | sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' | head -n 1 || true)"
+if [[ -z "$head_version" ]]; then
+  exit 0
+fi
+
+staged_version="$(git show :package.json 2>/dev/null | sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' | head -n 1 || true)"
+if [[ -n "$staged_version" && "$staged_version" != "$head_version" ]]; then
+  exit 0
+fi
+
+if ! git diff --quiet -- package.json; then
+  echo "pre-commit: package.json has unstaged changes; stage or stash them first" >&2
+  exit 1
+fi
+
+current="$head_version"
+IFS=. read -r major minor patch <<<"$current"
+if ! [[ "$patch" =~ ^[0-9]+$ ]]; then
+  echo "pre-commit: cannot parse semver patch from '$current'; skipping bump" >&2
+  exit 0
+fi
+new="${major}.${minor}.$((patch + 1))"
+
+sed -i.bak "s/\"version\": *\"${current}\"/\"version\": \"${new}\"/" package.json
+rm -f package.json.bak
+git add package.json
+echo "pre-commit: bumped version ${current} → ${new}"

@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# commit-msg — validate a commit message against the conventional-commits spec.
+#
+# Rules enforced:
+#   - Subject matches `type(scope): subject` (scope optional).
+#   - If a body is present, the second line must be blank.
+#   - Merge / revert / fixup! / squash! subjects get a pass because git
+#     auto-generates them.
+#
+# Configure accepted types via CONVENTIONAL_TYPES (comma-separated).
+
+set -euo pipefail
+
+if [[ $# -ne 1 ]]; then
+  echo "usage: commit-msg <commit-msg-file>" >&2
+  exit 64
+fi
+
+commit_msg_file="$1"
+if [[ ! -r "$commit_msg_file" ]]; then
+  echo "commit-msg: not readable: $commit_msg_file" >&2
+  exit 66
+fi
+
+msg="$(git stripspace --strip-comments <"$commit_msg_file")"
+first_line="$(printf '%s\n' "$msg" | head -n 1)"
+
+if [[ "$first_line" =~ ^(Merge|Revert|fixup!|squash!) ]]; then
+  exit 0
+fi
+
+types="${CONVENTIONAL_TYPES:-feat,fix,refactor,docs,chore,test,perf,build,ci,style}"
+alt="$(printf '%s' "$types" | tr ',' '|' | tr -d '[:space:]')"
+subject_pattern="^(${alt})(\([a-z0-9-]+\))?: .+"
+
+if ! [[ "$first_line" =~ $subject_pattern ]]; then
+  cat >&2 <<EOF
+Error: commit subject does not follow conventional commits.
+
+  Expected: type(scope): subject   (scope optional)
+  Types:    $(printf '%s' "$types" | tr ',' ' ')
+  Got:      $first_line
+EOF
+  exit 1
+fi
+
+second_line="$(printf '%s\n' "$msg" | sed -n '2p')"
+if [[ -n "$second_line" ]]; then
+  echo "Error: separate commit body from subject with a blank line." >&2
+  exit 1
+fi
