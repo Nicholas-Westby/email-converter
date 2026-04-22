@@ -1,0 +1,21 @@
+{
+  "name": "emltopdf",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "cli": "bun run src/cli.ts",
+    "postinstall": "playwright install chromium"
+  },
+  "dependencies": {
+    "mailparser": "^3.7.1",
+    "playwright": "^1.47.0"
+  },
+  "devDependencies": {
+    "@types/mailparser": "^3.4.4",
+    "@types/bun": "latest",
+    "typescript": "^5.4.0"
+  },
+  "bin": {
+    "emltopdf": "./src/cli.ts"
+  }
+}
