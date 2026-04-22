@@ -1,0 +1,38 @@
+From: Alice Chen <alice@example.com>
+To: Bob Tanaka <bob@example.com>
+Cc: Carol Reyes <carol@example.com>
+Subject: Friday coffee?
+Date: Mon, 20 Apr 2026 09:30:00 -0700
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="b1_6f4c1d"
+
+--b1_6f4c1d
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Hi Bob,
+
+Want to grab coffee on Friday at 2pm? The place on 5th just
+reopened and I've been meaning to try it.
+
+Looping Carol in — she's back from Tokyo this week.
+
+— Alice
+
+--b1_6f4c1d
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+<html>
+  <body>
+    <p>Hi Bob,</p>
+    <p>
+      Want to grab coffee <b>Friday at 2pm</b>? The place on 5th
+      just reopened and I've been meaning to try it.
+    </p>
+    <p>Looping Carol in &mdash; she's back from Tokyo this week.</p>
+    <p>&mdash; Alice</p>
+  </body>
+</html>
+
+--b1_6f4c1d--

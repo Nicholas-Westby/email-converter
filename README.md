@@ -18,9 +18,11 @@ hooks.
 
 ## Usage
 
+A `sample.eml` is included at the repo root for quick trial:
+
 ```sh
-bun run cli input.eml -o output.pdf    # PDF
-bun run cli input.eml -o output.png    # PNG
+bun run cli sample.eml -o sample.pdf    # PDF
+bun run cli sample.eml -o sample.png    # PNG
 ```
 
 Output format is determined by the `-o` extension.
