@@ -1,4 +1,4 @@
-# emltopdf
+# email-converter
 
 Convert `.eml` email files to PDF or PNG. Parses with `mailparser`, renders
 with Playwright (headless Chromium).

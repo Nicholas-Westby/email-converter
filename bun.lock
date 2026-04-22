@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "emltopdf",
+      "name": "email-converter",
       "dependencies": {
         "mailparser": "^3.7.1",
         "playwright": "^1.47.0",

@@ -5,7 +5,7 @@ import { extname } from 'node:path';
 import { convertEml, type OutputFormat } from './index';
 
 function usage(): string {
-  return `Usage: emltopdf <input.eml> -o <output.pdf|output.png>
+  return `Usage: email-converter <input.eml> -o <output.pdf|output.png>
 
   -o, --output <path>   Output file (extension determines format: .pdf or .png)
   -h, --help            Show this help
